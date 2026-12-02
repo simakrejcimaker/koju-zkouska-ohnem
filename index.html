@@ -1,0 +1,694 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zkouška ohněm · Hokej s KOJU</title>
+<meta name="description" content="Výzva #ZkouskaOhnem: pět ginger shotů KOJU, pálivost 1–4 a Jakub Koreis. Přihlas tým, natoč reakci a hraj o roční permanentku na hokej.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #161514;
+    --black-2: #211f1d;
+    --cream: #F7F3EA;
+    --sand: #ECE5D6;
+    --orange: #E8892B;
+    --orange-dark: #A65311;
+    --muted: #8a8378;
+    --line: rgba(247, 243, 234, .14);
+    --radius: 14px;
+    --wrap: 1160px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font: 400 17px/1.6 "DM Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  h1, h2, h3, .oswald {
+    font-family: "Oswald", Impact, sans-serif;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 1.02;
+    letter-spacing: .01em;
+  }
+  h2 { font-size: clamp(36px, 5.4vw, 64px); }
+  h3 { font-size: 24px; }
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+  .eyebrow {
+    display: inline-block;
+    font: 500 13px/1 "DM Sans", sans-serif;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--orange-dark);
+    margin-bottom: 18px;
+  }
+  .dark .eyebrow { color: var(--orange); }
+  section { padding: 104px 0; }
+  .dark { background: var(--black); color: var(--cream); }
+  .sand { background: var(--sand); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 26px;
+    border-radius: 999px;
+    font: 700 15px/1 "DM Sans", sans-serif;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--orange); color: var(--black); }
+  .btn-primary:hover { background: #f29a40; }
+  .btn-ghost { border-color: currentColor; color: inherit; background: transparent; }
+  .btn-ghost:hover { background: var(--cream); color: var(--black); border-color: var(--cream); }
+
+  /* NAV */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 50;
+    transition: background .25s ease, border-color .25s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled { background: rgba(22, 21, 20, .92); backdrop-filter: blur(10px); border-color: var(--line); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+  .logo { font: 700 26px/1 "Oswald", sans-serif; letter-spacing: .14em; color: var(--cream); text-decoration: none; }
+  .logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { color: var(--cream); text-decoration: none; font-size: 15px; opacity: .8; }
+  .nav-links a:hover { opacity: 1; }
+  .nav .btn { padding: 11px 18px; font-size: 13px; opacity: 1; }
+  @media (max-width: 860px) { .nav-links a:not(.btn) { display: none; } }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh; min-height: 100svh;
+    display: flex; align-items: center;
+    padding: 120px 0 80px;
+    background: var(--black); color: var(--cream);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0 0 0 auto; width: 58%;
+    background: url("img/smoke.jpg") center 35% / cover no-repeat;
+  }
+  .hero-bg::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, var(--black) 0%, rgba(22,21,20,.65) 35%, rgba(22,21,20,0) 70%),
+                linear-gradient(0deg, var(--black) 0%, rgba(22,21,20,0) 30%);
+  }
+  .hero .wrap { position: relative; width: 100%; }
+  .hero-tag {
+    display: inline-flex; gap: 10px; align-items: center;
+    border: 1px solid var(--line); border-radius: 999px;
+    padding: 8px 16px; font-size: 14px; margin-bottom: 28px;
+  }
+  .hero-tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 12px var(--orange); }
+  .hero h1 { font-size: clamp(64px, 12vw, 168px); max-width: 9ch; }
+  .hero h1 em { font-style: normal; color: var(--orange); display: block; }
+  .hero p.lead { font-size: clamp(18px, 2vw, 22px); max-width: 30ch; margin: 26px 0 38px; color: rgba(247,243,234,.85); }
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+  .heat-meter { display: flex; gap: 6px; margin-top: 56px; align-items: flex-end; }
+  .heat-meter span { width: 34px; border-radius: 4px; background: var(--orange); }
+  .heat-meter span:nth-child(1) { height: 10px; opacity: .35; }
+  .heat-meter span:nth-child(2) { height: 18px; opacity: .55; }
+  .heat-meter span:nth-child(3) { height: 26px; opacity: .8; }
+  .heat-meter span:nth-child(4) { height: 34px; }
+  .heat-meter small { margin-left: 14px; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 760px) {
+    .hero-bg { width: 100%; opacity: .45; }
+    .hero-bg::after { background: linear-gradient(0deg, var(--black) 10%, rgba(22,21,20,.3) 100%); }
+  }
+
+  /* TICKER */
+  .ticker { background: var(--orange); color: var(--black); overflow: hidden; padding: 16px 0; }
+  .ticker-track { display: flex; gap: 48px; width: max-content; animation: tick 28s linear infinite; }
+  .ticker-track span { font: 700 22px/1 "Oswald", sans-serif; text-transform: uppercase; white-space: nowrap; }
+  .ticker-track span::after { content: "🔥"; margin-left: 48px; }
+  @keyframes tick { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+  /* STEPS */
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: 56px; }
+  .section-head p { font-size: 19px; color: #4a4640; max-width: 46ch; }
+  .dark .section-head p { color: rgba(247,243,234,.75); }
+  @media (max-width: 860px) { .section-head { grid-template-columns: 1fr; gap: 18px; } }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step {
+    background: #fff; border-radius: var(--radius); padding: 32px 28px 34px;
+    border: 1px solid #e4ddcd; position: relative;
+  }
+  .step b {
+    display: block; font: 700 64px/1 "Oswald", sans-serif; color: var(--orange);
+    margin-bottom: 18px;
+  }
+  .step h3 { margin-bottom: 10px; }
+  .step p { color: #4a4640; }
+  .tag { display: inline-block; background: var(--black); color: var(--cream); padding: 2px 9px; border-radius: 6px; font-weight: 700; font-size: 15px; }
+  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+
+  /* HEAT SCALE */
+  .scale { display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
+  .scale-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+  .scale-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .levels { margin-top: 36px; }
+  .level-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .level-buttons button {
+    font: 700 28px/1 "Oswald", sans-serif;
+    padding: 18px 0; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--black-2); color: var(--cream);
+    cursor: pointer; transition: background .15s, color .15s, border-color .15s;
+  }
+  .level-buttons button:hover { border-color: var(--orange); }
+  .level-buttons button[aria-pressed="true"] { background: var(--orange); color: var(--black); border-color: var(--orange); }
+  .level-bar { height: 6px; background: var(--black-2); border-radius: 6px; margin: 22px 0 26px; overflow: hidden; }
+  .level-bar i { display: block; height: 100%; width: 25%; background: linear-gradient(90deg, #f5c27a, var(--orange), #d4451a); border-radius: 6px; transition: width .35s ease; }
+  .level-card h3 { font-size: 34px; margin-bottom: 8px; }
+  .level-card p { color: rgba(247,243,234,.8); min-height: 3.2em; }
+  .note { margin-top: 26px; font-size: 14px; color: var(--muted); }
+  @media (max-width: 860px) { .scale { grid-template-columns: 1fr; gap: 40px; } .scale-photo { aspect-ratio: 4 / 3; } }
+
+  /* KOREIS */
+  .koreis { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .koreis-photos { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  .koreis-photos img { border-radius: var(--radius); width: 100%; height: 100%; object-fit: cover; }
+  .koreis-photos img:first-child { grid-row: span 2; aspect-ratio: 3 / 4.4; }
+  .koreis-photos img:not(:first-child) { aspect-ratio: 1 / 1; }
+  .facts { list-style: none; margin: 28px 0 34px; display: grid; gap: 14px; }
+  .facts li { display: flex; gap: 14px; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid #ddd5c4; }
+  .facts li b { font: 700 15px/1 "Oswald", sans-serif; color: var(--orange-dark); min-width: 92px; text-transform: uppercase; letter-spacing: .06em; }
+  @media (max-width: 860px) { .koreis { grid-template-columns: 1fr; gap: 40px; } }
+
+  /* TIMELINE */
+  .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .month { padding: 34px 28px 10px 0; position: relative; }
+  .month + .month { padding-left: 28px; border-left: 1px solid var(--line); }
+  .month::before {
+    content: ""; position: absolute; top: -7px; left: 0;
+    width: 13px; height: 13px; border-radius: 50%; background: var(--orange);
+  }
+  .month + .month::before { left: 28px; }
+  .month small { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .month h3 { font-size: 40px; margin: 8px 0 12px; }
+  .month p { color: rgba(247,243,234,.8); }
+  .month.now h3 { color: var(--orange); }
+  @media (max-width: 860px) {
+    .timeline { grid-template-columns: 1fr; border-top: 0; border-left: 1px solid var(--line); }
+    .month, .month + .month { padding: 0 0 36px 28px; border-left: 0; }
+    .month::before, .month + .month::before { left: -7px; top: 4px; }
+  }
+
+  /* PRIZE */
+  .prize {
+    display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center;
+    background: var(--black); color: var(--cream);
+    border-radius: 24px; padding: 64px;
+    position: relative; overflow: hidden;
+  }
+  .prize::after {
+    content: ""; position: absolute; right: -120px; top: -120px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,137,43,.45), rgba(232,137,43,0) 70%);
+    pointer-events: none;
+  }
+  .prize h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  .prize p { margin: 18px 0 0; color: rgba(247,243,234,.8); max-width: 44ch; }
+  .code-box {
+    position: relative; z-index: 1;
+    background: var(--black-2); border: 1px dashed rgba(232,137,43,.6);
+    border-radius: var(--radius); padding: 28px; text-align: center;
+  }
+  .code-box small { font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  .code { font: 700 54px/1.1 "Oswald", sans-serif; letter-spacing: .08em; color: var(--orange); margin: 8px 0 18px; }
+  .code-box .btn { width: 100%; justify-content: center; }
+  .code-box .btn + .btn { margin-top: 10px; }
+  @media (max-width: 860px) { .prize { grid-template-columns: 1fr; padding: 40px 24px; } }
+
+  /* WHY */
+  .why { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .why-photo { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4 / 5; }
+  .why-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; margin-top: 36px; }
+  .why-grid h3 { font-size: 20px; margin-bottom: 6px; }
+  .why-grid h3::before { content: ""; display: block; width: 28px; height: 3px; background: var(--orange); margin-bottom: 12px; }
+  .why-grid p { color: #4a4640; font-size: 16px; }
+  @media (max-width: 860px) { .why { grid-template-columns: 1fr; gap: 40px; } .why-photo { aspect-ratio: 4 / 3; } }
+  @media (max-width: 480px) { .why-grid { grid-template-columns: 1fr; } }
+
+  /* FORM */
+  .form-wrap { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+  .form-side p { color: rgba(247,243,234,.8); margin-top: 18px; max-width: 40ch; }
+  .form-side ul { list-style: none; margin-top: 28px; display: grid; gap: 12px; }
+  .form-side li { padding-left: 30px; position: relative; color: rgba(247,243,234,.9); }
+  .form-side li::before { content: "✓"; position: absolute; left: 0; color: var(--orange); font-weight: 700; }
+  form { background: var(--cream); color: var(--black); border-radius: 20px; padding: 36px; }
+  .field { display: grid; gap: 6px; margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  label { font-size: 14px; font-weight: 700; }
+  input[type=text], input[type=email], input[type=number], select {
+    width: 100%; font: inherit; font-size: 16px;
+    padding: 13px 14px; border-radius: 10px;
+    border: 1px solid #d3cab8; background: #fff; color: var(--black);
+  }
+  input:focus, select:focus { outline: 2px solid var(--orange); outline-offset: 1px; border-color: var(--orange); }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice { position: relative; }
+  .choice input { position: absolute; opacity: 0; }
+  .choice span {
+    display: block; padding: 14px; border-radius: 10px; border: 1px solid #d3cab8;
+    background: #fff; font-size: 15px; cursor: pointer; line-height: 1.35;
+  }
+  .choice span b { display: block; font-size: 15px; }
+  .choice input:checked + span { border-color: var(--orange); box-shadow: inset 0 0 0 1px var(--orange); background: #fff7ee; }
+  .choice input:focus-visible + span { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 400; margin: 6px 0 22px; }
+  .check input { margin-top: 4px; accent-color: var(--orange-dark); width: 17px; height: 17px; flex: none; }
+  .error { color: #b3261e; font-size: 13px; font-weight: 500; display: none; }
+  .field.invalid .error, .check.invalid + .error { display: block; }
+  .field.invalid input, .field.invalid select { border-color: #b3261e; }
+  form .btn { width: 100%; justify-content: center; }
+  .success { display: none; text-align: center; padding: 30px 10px; }
+  .success b { display: block; font-size: 54px; }
+  .success h3 { font-size: 34px; margin: 10px 0 12px; }
+  .success p { color: #4a4640; }
+  form.sent .form-body { display: none; }
+  form.sent .success { display: block; }
+  @media (max-width: 860px) { .form-wrap { grid-template-columns: 1fr; gap: 40px; } form { padding: 26px 20px; } }
+  @media (max-width: 480px) { .row, .choices { grid-template-columns: 1fr; } }
+
+  /* FAQ */
+  .faq { max-width: 820px; }
+  details { border-bottom: 1px solid #d8cfbe; }
+  summary {
+    list-style: none; cursor: pointer;
+    display: flex; justify-content: space-between; gap: 20px; align-items: center;
+    padding: 24px 0; font-weight: 700; font-size: 19px;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font: 500 30px/1 "Oswald", sans-serif; color: var(--orange-dark); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 0 24px; color: #4a4640; max-width: 64ch; }
+
+  /* FOOTER */
+  footer { background: var(--black); color: rgba(247,243,234,.7); padding: 64px 0 40px; font-size: 15px; }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--orange); }
+  .foot-links { display: flex; gap: 24px; flex-wrap: wrap; }
+  .disclaimer { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo">KO<span>J</span>U</a>
+    <div class="nav-links">
+      <a href="#jak">Jak na to</a>
+      <a href="#palivost">Pálivost</a>
+      <a href="#koreis">Koreis</a>
+      <a href="#permanentka">Permanentka</a>
+      <a href="#prihlaska" class="btn btn-primary">Přihlásit tým</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Ginger shot KOJU v kouři se zázvorem a citronem"></div>
+  <div class="wrap">
+    <div class="hero-tag"><i></i> Leden–březen 2027 · s Jakubem Koreisem</div>
+    <h1>Zkouška <em>ohněm</em></h1>
+    <p class="lead">Pět shotů. Pálivost 1–4. Kolik jich dá tvoje kabina bez mrknutí?</p>
+    <div class="hero-ctas">
+      <a href="#prihlaska" class="btn btn-primary">Přijímáme výzvu</a>
+      <a href="https://drive.google.com/file/d/1LwQR8nRz07q66xJ0OgL2OlACnj1mltxd/view" target="_blank" rel="noopener" class="btn btn-ghost">▶ Pustit video</a>
+    </div>
+    <div class="heat-meter" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+      <small>Od rozbruslení po prodloužení</small>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>#ZkouskaOhnem</span><span>Kód KOREIS</span><span>Hraj o roční permanentku</span><span>Ochutnávky na zimáku</span>
+    <span>#ZkouskaOhnem</span><span>Kód KOREIS</span><span>Hraj o roční permanentku</span><span>Ochutnávky na zimáku</span>
+  </div>
+</div>
+
+<section id="jak">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Jak se zapojit</span>
+        <h2>Tři kroky<br>do kabiny týdne</h2>
+      </div>
+      <p>Tvrdíte, že jste tvrďáci? Tak to dokažte. Stačí shoty, mobil a parta, která se nebojí, že to bude pálit.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <b>01</b>
+        <h3>Pořiďte shoty</h3>
+        <p>Objednejte na koju.cz s kódem <span class="tag">KOREIS</span>, nebo si je přijďte zdarma ochutnat na zimák. Vyrobíme je čerstvé až po objednávce.</p>
+      </div>
+      <div class="step reveal">
+        <b>02</b>
+        <h3>Natočte kabinu</h3>
+        <p>Postavte všech pět shotů od nejjemnějšího po Dark a natočte, kam se kdo dostane. Na výšku, klidně jen z mobilu. Prohrál nájezdy? Jde na trestnou.</p>
+      </div>
+      <div class="step reveal">
+        <b>03</b>
+        <h3>Označte nás</h3>
+        <p>Sdílejte video s <span class="tag">#ZkouskaOhnem</span> a označte @koju_cz. Jakub Koreis každý týden okomentuje nejlepší videa a vyhlásí kabinu týdne.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="palivost">
+  <div class="wrap scale">
+    <div class="scale-photo reveal">
+      <img src="img/lineup.jpg" alt="Pět lahví KOJU v řadě na tmavém pozadí" loading="lazy">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Stupnice pálivosti</span>
+      <h2>Kde skončíš ty?</h2>
+      <div class="levels">
+        <div class="level-buttons" role="group" aria-label="Vyber stupeň pálivosti">
+          <button type="button" data-level="1" aria-pressed="true">1</button>
+          <button type="button" data-level="2" aria-pressed="false">2</button>
+          <button type="button" data-level="3" aria-pressed="false">3</button>
+          <button type="button" data-level="4" aria-pressed="false">4</button>
+        </div>
+        <div class="level-bar"><i id="levelBar"></i></div>
+        <div class="level-card" aria-live="polite">
+          <h3 id="levelTitle">Rozbruslení</h3>
+          <p id="levelText">Red je rozjezd. Ostrý zázvor ucítíš, ale v klidu ho dáš i na rozcvičce.</p>
+        </div>
+      </div>
+      <p class="note">Pět druhů shotů, každý s jinou chutí a pálivostí. Shot Hacker obsahuje CBG, je proto jen pro dospělé 18+.</p>
+    </div>
+  </div>
+</section>
+
+<section id="koreis">
+  <div class="wrap koreis">
+    <div class="koreis-photos reveal">
+      <img src="img/koreis-drink.jpg" alt="Jakub Koreis pije ginger shot KOJU" loading="lazy">
+      <img src="img/koreis-smile.jpg" alt="Jakub Koreis se shotem KOJU v ruce" loading="lazy">
+      <img src="img/koreis-partner.jpg" alt="Jakub Koreis se zástupcem KOJU" loading="lazy">
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Tvář výzvy</span>
+      <h2>Jakub Koreis<br>hodnotí kabiny</h2>
+      <ul class="facts">
+        <li><b>Kariéra</b> Bývalý centr Komety Brno a Plzně, draftovaný do NHL v roce 2002.</li>
+        <li><b>Dnes</b> Hokejový expert a komentátor, na Instagramu „Hokej, psi &amp; život“.</li>
+        <li><b>Ve výzvě</b> Každý týden dá vašim videím známku 1–10 jako hráčům v přenosu a vyhlásí kabinu týdne.</li>
+      </ul>
+      <a href="#prihlaska" class="btn btn-primary">Chci, aby hodnotil nás</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="program">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Program kampaně</span>
+        <h2>Tři měsíce,<br>tři třetiny</h2>
+      </div>
+      <p>Výzva graduje s hokejovou sezónou. Začínáme v kabinách, pokračujeme na stadionech a končíme v play-off.</p>
+    </div>
+    <div class="timeline">
+      <div class="month reveal" data-month="0">
+        <small>1. třetina · leden</small>
+        <h3>Výzva</h3>
+        <p>Koreis vyhlašuje #ZkouskaOhnem. Týmy točí první videa a každý týden se hodnotí kabiny.</p>
+      </div>
+      <div class="month reveal" data-month="1">
+        <small>2. třetina · únor</small>
+        <h3>Na zimáku</h3>
+        <p>Ochutnávky zdarma na zápasech. Přijdeme se shoty na tribunu i do kabiny a natočíme vaše reakce.</p>
+      </div>
+      <div class="month reveal" data-month="2">
+        <small>3. třetina · březen</small>
+        <h3>Play-off</h3>
+        <p>Každá objednávka je v soutěži o roční permanentku na hokej. Vítěze losujeme živě s Koreisem.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="permanentka">
+  <div class="wrap">
+    <div class="prize reveal">
+      <div>
+        <span class="eyebrow">Soutěž o permanentku</span>
+        <h2>Objednej a hraj o&nbsp;roční permanentku na hokej</h2>
+        <p>Každá objednávka na koju.cz do 31. 3. 2027 je jeden los. Vítěze vylosujeme živě na Instagramu @koju_cz spolu s Jakubem Koreisem.</p>
+      </div>
+      <div class="code-box">
+        <small>Tvůj kód na koju.cz</small>
+        <div class="code" id="code">KOREIS</div>
+        <button type="button" class="btn btn-primary" id="copyBtn">Zkopírovat kód</button>
+        <a href="https://koju.cz" target="_blank" rel="noopener" class="btn btn-ghost">Na e-shop</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sand" id="proc">
+  <div class="wrap why">
+    <div class="reveal">
+      <span class="eyebrow">Proč KOJU</span>
+      <h2>Čerstvé.<br>Poctivé. Pálí.</h2>
+      <div class="why-grid">
+        <div><h3>Nepasterizované</h3><p>Žádný shot z regálu. Lisujeme ho za studena a nijak ho nezahříváme.</p></div>
+        <div><h3>Na objednávku</h3><p>Objednáš, vyrobíme, posíláme. Shot vzniká až ve chvíli, kdy ho chceš.</p></div>
+        <div><h3>Bio zázvor</h3><p>Peruánský bio zázvor, kokosová voda a med. Nic, co by tam nemuselo být.</p></div>
+        <div><h3>Z Prostějova</h3><p>Malá česká značka. Za každou lahví jsou konkrétní lidé, ne továrna.</p></div>
+      </div>
+    </div>
+    <div class="why-photo reveal">
+      <img src="img/hand.jpg" alt="Ruka drží lahev ginger shotu KOJU nad zázvorem a pomeranči" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="dark" id="prihlaska">
+  <div class="wrap form-wrap">
+    <div class="form-side reveal">
+      <span class="eyebrow">Přihláška</span>
+      <h2>Přihlas tým<br>do výzvy</h2>
+      <p>Hrajete amatérskou, krajskou nebo firemní ligu? Přihlaste se a my se vám ozveme.</p>
+      <ul>
+        <li>Shoty na ochutnání pro celou kabinu</li>
+        <li>Ochutnávka na vašem zápase v únoru</li>
+        <li>Šance na kabinu týdne u Jakuba Koreise</li>
+        <li>Vítězné týmy dostanou týmové předplatné KOJU</li>
+      </ul>
+    </div>
+    <form id="teamForm" class="reveal" novalidate>
+      <div class="form-body">
+        <div class="field">
+          <label for="team">Název týmu</label>
+          <input type="text" id="team" name="team" autocomplete="organization" required>
+          <span class="error">Napiš, jak se váš tým jmenuje.</span>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="city">Město / zimák</label>
+            <input type="text" id="city" name="city" required>
+            <span class="error">Kde hrajete?</span>
+          </div>
+          <div class="field">
+            <label for="league">Soutěž</label>
+            <select id="league" name="league" required>
+              <option value="">Vyber…</option>
+              <option>Amatérská liga</option>
+              <option>Krajská soutěž</option>
+              <option>Firemní liga</option>
+              <option>Hrajeme jen tak</option>
+            </select>
+            <span class="error">Vyber soutěž.</span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="email">E-mail kapitána</label>
+            <input type="email" id="email" name="email" autocomplete="email" required>
+            <span class="error">Zadej platný e-mail.</span>
+          </div>
+          <div class="field">
+            <label for="players">Počet hráčů</label>
+            <input type="number" id="players" name="players" min="5" max="40" inputmode="numeric" required>
+            <span class="error">Zadej 5–40 hráčů.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>Co chcete?</label>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="interest" value="ochutnavka" checked><span><b>Ochutnávku na zápas</b>Přijedeme na zimák se shoty</span></label>
+            <label class="choice"><input type="radio" name="interest" value="vyzva"><span><b>Jen výzvu</b>Shoty si objednáme a natočíme sami</span></label>
+          </div>
+        </div>
+        <label class="check" id="ageCheck"><input type="checkbox" id="age" name="age" required> Všichni hráči v týmu jsou starší 18 let a souhlasím se zpracováním kontaktu kvůli výzvě.</label>
+        <span class="error" id="ageError">Výzva je jen pro dospělé týmy.</span>
+        <button type="submit" class="btn btn-primary">Odeslat přihlášku 🔥</button>
+      </div>
+      <div class="success" role="status">
+        <b>🏒</b>
+        <h3>Jste ve hře!</h3>
+        <p id="successText">Přihlášku máme. Do týdne se ozveme kapitánovi. Mezitím si objednejte shoty s kódem KOREIS a začněte trénovat.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <span class="eyebrow reveal">Časté otázky</span>
+    <h2 class="reveal" style="margin-bottom:28px">Než do toho půjdete</h2>
+    <div class="faq reveal">
+      <details>
+        <summary>Kdo se může zapojit?</summary>
+        <p>Kdokoli od 18 let: amatérské a krajské týmy, firemní ligy i fanoušci, kteří dají výzvu s partou na tribuně. Videa s nezletilými do výzvy nezařazujeme.</p>
+      </details>
+      <details>
+        <summary>Musíme mít všech pět shotů?</summary>
+        <p>Nemusíte. Klidně začněte jedním. Výzva je ale nejzábavnější, když jdete postupně od nejjemnějšího po Dark a ukážete, kdo vydrží nejdél.</p>
+      </details>
+      <details>
+        <summary>Jak funguje soutěž o permanentku?</summary>
+        <p>Každá objednávka na koju.cz od 1. 1. do 31. 3. 2027 je jeden los. Na konci března vítěze vylosujeme živě na Instagramu @koju_cz.</p>
+      </details>
+      <details>
+        <summary>Kdy přijedete na náš zápas?</summary>
+        <p>Ochutnávky jezdíme v únoru. Po přihlášce se ozveme kapitánovi a domluvíme konkrétní zápas a zimák.</p>
+      </details>
+      <details>
+        <summary>Jak moc to pálí?</summary>
+        <p>Záleží na shotu, stupnice jde od 1 do 4. Je to čerstvý zázvor, takže to pálí poctivě. Kdo si netroufá, začne u jedničky.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#top" class="logo">KO<span>J</span>U</a>
+        <p style="margin-top:12px">Ginger shoty z Prostějova. #ZkouskaOhnem</p>
+      </div>
+      <div class="foot-links">
+        <a href="https://koju.cz" target="_blank" rel="noopener">koju.cz</a>
+        <a href="https://www.instagram.com/koju_cz/" target="_blank" rel="noopener">Instagram @koju_cz</a>
+        <a href="#prihlaska">Přihlásit tým</a>
+      </div>
+    </div>
+    <p class="disclaimer">Studentský návrh kampaně v rámci předmětu Tvorba mediálních obsahů (ZS 2026). Nejde o oficiální web značky KOJU; soutěž ani přihláška nejsou skutečné.</p>
+  </div>
+</footer>
+
+<script>
+  // Navigace ztmavne po odscrollování
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Postupné odhalování sekcí
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Stupnice pálivosti
+  const levels = {
+    1: ['Rozbruslení', 'Red je rozjezd. Ostrý zázvor ucítíš, ale v klidu ho dáš i na rozcvičce.'],
+    2: ['První třetina', 'Tady to začíná být hra. Zázvor se ozve a kabina zpozorní.'],
+    3: ['Trestná lavice', 'Kdo prohraje nájezdy, jde sem. Pálí tak, že se smějí všichni kromě tebe.'],
+    4: ['Prodloužení', 'Dark. Tady končí legrace. Dáš ho bez mrknutí, nebo jdeš do sprch?']
+  };
+  const buttons = document.querySelectorAll('.level-buttons button');
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    const lvl = btn.dataset.level;
+    buttons.forEach(b => b.setAttribute('aria-pressed', b === btn));
+    document.getElementById('levelBar').style.width = (lvl * 25) + '%';
+    document.getElementById('levelTitle').textContent = levels[lvl][0];
+    document.getElementById('levelText').textContent = levels[lvl][1];
+  }));
+
+  // Zvýraznění aktuálního měsíce kampaně
+  const now = new Date();
+  if (now.getFullYear() === 2027 && now.getMonth() <= 2) {
+    const m = document.querySelector('.month[data-month="' + now.getMonth() + '"]');
+    if (m) m.classList.add('now');
+  }
+
+  // Kopírování kódu
+  const copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('KOREIS'); copyBtn.textContent = 'Zkopírováno ✓'; }
+    catch (e) { copyBtn.textContent = 'Kód: KOREIS'; }
+    setTimeout(() => copyBtn.textContent = 'Zkopírovat kód', 2200);
+  });
+
+  // Přihláška: validace, volitelné odeslání na formulářovou službu (např. Formspree)
+  const FORM_ENDPOINT = ''; // sem vložit URL formuláře, jinak se přihláška jen potvrdí na stránce
+  const form = document.getElementById('teamForm');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll('.field').forEach(f => {
+      const input = f.querySelector('input[required], select[required]');
+      if (!input) return;
+      const valid = input.checkValidity() && input.value.trim() !== '';
+      f.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    const age = document.getElementById('age');
+    document.getElementById('ageCheck').classList.toggle('invalid', !age.checked);
+    document.getElementById('ageError').style.display = age.checked ? 'none' : 'block';
+    if (!age.checked) ok = false;
+    if (!ok) { form.querySelector('.invalid input, .invalid select')?.focus(); return; }
+
+    if (FORM_ENDPOINT) {
+      try {
+        await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      } catch (err) { /* potvrzení zobrazíme i tak */ }
+    }
+    const team = document.getElementById('team').value.trim();
+    const tasting = form.interest.value === 'ochutnavka';
+    document.getElementById('successText').textContent =
+      `${team}, přihlášku máme. ` +
+      (tasting ? 'Do týdne se ozveme kapitánovi a domluvíme ochutnávku na vašem zápase. ' : 'Objednejte shoty s kódem KOREIS a pusťte se do natáčení. ') +
+      'Nezapomeňte na #ZkouskaOhnem.';
+    form.classList.add('sent');
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f && f.classList.contains('invalid') && e.target.checkValidity()) f.classList.remove('invalid');
+  });
+</script>
+</body>
+</html>
